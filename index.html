@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TETRIS // Matrix Core</title>
+  <link rel="stylesheet" href="tetris.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="wrapper">
+
+    <div class="panel panel-left">
+      <div class="logo">TETRIS</div>
+
+      <div class="panel-block">
+        <div class="panel-label">HOLD</div>
+        <canvas id="holdCanvas" width="120" height="100"></canvas>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-label">SCORE</div>
+        <div class="panel-value" id="score">0</div>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-label">BEST</div>
+        <div class="panel-value" id="best">0</div>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-label">LEVEL</div>
+        <div class="panel-value" id="level">1</div>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-label">LINES</div>
+        <div class="panel-value" id="lines">0</div>
+      </div>
+
+      <div class="controls-hint">
+        <div class="hint-row"><kbd>← →</kbd><span>Move</span></div>
+        <div class="hint-row"><kbd>↑ / X</kbd><span>Rotate CW</span></div>
+        <div class="hint-row"><kbd>Z / Ctrl</kbd><span>Rotate CCW</span></div>
+        <div class="hint-row"><kbd>↓</kbd><span>Soft Drop</span></div>
+        <div class="hint-row"><kbd>Space</kbd><span>Hard Drop</span></div>
+        <div class="hint-row"><kbd>C / Shift</kbd><span>Hold</span></div>
+        <div class="hint-row"><kbd>P</kbd><span>Pause</span></div>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="gameCanvas" width="300" height="600"></canvas>
+
+      <div class="overlay" id="overlayMode">
+        <div class="overlay-content">
+          <div class="overlay-title">TETRIS</div>
+          <div class="overlay-sub">Choose your mode</div>
+          <div class="mode-cards">
+            <div class="mode-card" id="btnEndless">
+              <div class="mode-icon">∞</div>
+              <div class="mode-name">ENDLESS</div>
+              <div class="mode-desc">Play forever.<br/>Beat your high score.</div>
+            </div>
+            <div class="mode-card" id="btnSprint">
+              <div class="mode-icon">40</div>
+              <div class="mode-name">SPRINT</div>
+              <div class="mode-desc">Clear 40 lines.<br/>Fastest time wins.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="overlayMsg">
+        <div class="overlay-content">
+          <div class="overlay-title" id="overlayTitle">PAUSED</div>
+          <div class="overlay-sub" id="overlaySub"></div>
+          <button class="overlay-btn" id="overlayBtn">RESUME</button>
+          <button class="overlay-btn secondary" id="overlayMenu">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel panel-right">
+      <div class="panel-block">
+        <div class="panel-label">NEXT</div>
+        <canvas id="nextCanvas" width="120" height="300"></canvas>
+      </div>
+
+      <div class="panel-block">
+        <div class="panel-label" id="timerLabel">TIME</div>
+        <div class="panel-value timer" id="timer">0:00.00</div>
+      </div>
+
+      <div class="panel-block combo-block">
+        <div class="panel-label">COMBO</div>
+        <div class="panel-value" id="combo">—</div>
+      </div>
+
+      <div class="action-text" id="actionText"></div>
+    </div>
+
+  </div>
+
+  <script src="tetris.js"></script>
+</body>
+</html>

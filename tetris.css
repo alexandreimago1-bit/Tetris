@@ -1,0 +1,322 @@
+/* ===== RESET ===== */
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+:root {
+  --bg:       #05070b;
+  --surface:  #0c0f17;
+  --surface2: #141924;
+  --border:   #1e2538;
+  --text:     #f1f4f9;
+  --muted:    #52628a;
+  --accent:   #00ffcc; /* Tetr.io Mint Accent */
+  --accent2:  #ff3366; /* Hot Action Taillight Red */
+  --green:    #44ff88;
+  --yellow:   #ffd700;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Mono', monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* ===== LAYOUT ===== */
+.wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+}
+
+/* ===== PANELS ===== */
+.panel {
+  width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.panel-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.panel-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+
+.panel-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.05em;
+  width: 100%;
+  text-align: center;
+}
+
+.panel-value.timer {
+  font-size: 1.1rem;
+  color: var(--green);
+  letter-spacing: 0.08em;
+}
+
+#holdCanvas, #nextCanvas {
+  display: block;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+/* ===== CONTROLS ===== */
+.controls-hint {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.hint-row span {
+  font-size: 0.6rem;
+  color: var(--muted);
+}
+
+kbd {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.55rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 5px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ===== BOARD ===== */
+.board-wrap {
+  position: relative;
+  line-height: 0;
+  flex-shrink: 0;
+}
+
+#gameCanvas {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #06080c;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* ===== OVERLAYS ===== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(5, 7, 11, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+}
+
+.overlay-title {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+}
+
+.overlay-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* MODE CARDS */
+.mode-cards {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.mode-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 16px;
+  width: 124px;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.mode-card:hover {
+  border-color: var(--accent);
+  background: var(--surface2);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 255, 204, 0.1);
+}
+
+.mode-icon {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.mode-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--text);
+}
+
+.mode-desc {
+  font-size: 0.6rem;
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* OVERLAY BUTTONS */
+.overlay-btn {
+  background: var(--accent);
+  color: #05070b;
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.2s;
+  width: 190px;
+}
+
+.overlay-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 255, 204, 0.3);
+}
+
+.overlay-btn.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.overlay-btn.secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ===== ACTION TEXT ===== */
+.action-text {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent2);
+  text-transform: uppercase;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* ===== COMBO FLASH ===== */
+.panel-value.flash {
+  animation: flashPulse 0.25s ease;
+}
+
+@keyframes flashPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.2); color: var(--accent2); }
+  100% { transform: scale(1); }
+}
+
+/* ===== SPRINT FINISH ===== */
+.sprint-result {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--green);
+  letter-spacing: 0.1em;
+}
+
+.sprint-pb {
+  font-size: 0.65rem;
+  color: var(--yellow);
+  letter-spacing: 0.15em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 700px) {
+  .wrapper    { padding: 10px; gap: 8px; }
+  .panel      { width: 110px; }
+  .panel-value { font-size: 1.1rem; }
+  .controls-hint { display: none; }
+  #gameCanvas { width: 220px; height: 440px; }
+  #holdCanvas { width: 90px; height: 80px; }
+  #nextCanvas { width: 90px; height: 225px; }
+}
